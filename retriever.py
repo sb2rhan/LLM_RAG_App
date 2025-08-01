@@ -5,6 +5,8 @@ from llama_index.embeddings.google_genai import GoogleGenAIEmbedding
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.core import Settings,VectorStoreIndex,StorageContext,load_index_from_storage
 from llama_index.llms.google_genai import GoogleGenAI
+from dotenv import dotenv_values
+
 
 def get_llamaindex(filename: str):
     md_read = pymupdf4llm.LlamaMarkdownReader()
@@ -12,7 +14,7 @@ def get_llamaindex(filename: str):
     return data
 
 def setup_llm():
-    os.environ["GOOGLE_API_KEY"] = "AIzaSyD7WiWAwo_coEpT5XPW6XjBK_0q4gd_wmc"
+    os.environ["GOOGLE_API_KEY"] = dotenv_values(".env")["API_KEY"]
 
     Settings.llm = GoogleGenAI(model="gemini-2.5-flash")
     Settings.embed_model = GoogleGenAIEmbedding(model_name="text-embedding-004")
